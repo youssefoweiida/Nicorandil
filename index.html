@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar-eg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicorandil — Pharmacology Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090f;
+  --surface: #0d1321;
+  --surface2: #131d2e;
+  --border: #1c2a3e;
+  --text: #dce6f5;
+  --muted: #5a7090;
+  --cyan: #00c8f0;
+  --amber: #f0a020;
+  --green: #18c896;
+  --rose: #f05878;
+  --purple: #9870f0;
+  --yellow: #f0d020;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:60px}
+
+/* HEADER */
+.hdr{background:linear-gradient(160deg,#0b1428,#080d18,#0d1828);padding:44px 32px 36px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,200,240,.07) 0%,transparent 60%);border-radius:50%}
+.hdr-chip{display:inline-block;background:rgba(0,200,240,.1);border:1px solid rgba(0,200,240,.25);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;padding:4px 12px;border-radius:2px;margin-bottom:14px}
+.hdr h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:#fff;margin-bottom:8px}
+.hdr h1 em{color:var(--cyan);font-style:normal}
+.hdr p{color:var(--muted);font-size:14px;max-width:560px;line-height:1.7}
+.drug-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:600}
+.chip-n{background:rgba(0,200,240,.1);color:var(--cyan);border:1px solid rgba(0,200,240,.2)}
+.chip-ni{background:rgba(240,160,32,.1);color:var(--amber);border:1px solid rgba(240,160,32,.2)}
+.chip-c{background:rgba(152,112,240,.1);color:var(--purple);border:1px solid rgba(152,112,240,.2)}
+.cdot{width:6px;height:6px;border-radius:50%}
+
+/* LAYOUT */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:44px 0 0}
+.sec-no{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.sec-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--text);margin-bottom:6px}
+.sec-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px}
+.card+.card{margin-top:14px}
+.ct{border-top:2px solid}
+.ct-n{border-top-color:var(--cyan)}
+.ct-ni{border-top-color:var(--amber)}
+.ct-c{border-top-color:var(--purple)}
+.ct-g{border-top-color:var(--green)}
+
+/* GRID LAYOUTS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* MECHANISM FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:10px 0}
+.fbox{padding:6px 10px;border-radius:5px;font-size:11px;font-family:'JetBrains Mono',monospace;text-align:center;line-height:1.3;border:1px solid}
+.farr{color:var(--muted);font-size:14px;padding:0 3px;flex-shrink:0}
+
+/* COMPARISON TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:12.5px}
+.tbl th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);background:var(--surface2);font-weight:600}
+.tbl tr:hover td{background:rgba(255,255,255,.015)}
+.tbl td:first-child{color:var(--muted);font-size:11px;font-weight:500;width:140px}
+
+/* BADGES */
+.b{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.b-g{background:rgba(24,200,150,.12);color:var(--green)}
+.b-r{background:rgba(240,88,120,.12);color:var(--rose)}
+.b-a{background:rgba(240,160,32,.12);color:var(--amber)}
+.b-m{background:rgba(90,112,144,.12);color:var(--muted)}
+.b-n{background:rgba(0,200,240,.12);color:var(--cyan)}
+
+/* STAT BARS */
+.sbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sbar-lbl{font-size:10px;font-family:'JetBrains Mono',monospace;width:88px;text-align:right;color:var(--muted);flex-shrink:0}
+.sbar-track{flex:1;height:18px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px}
+.sbar-val{font-size:9px;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.9);font-weight:600}
+
+/* SIDE EFFECTS LIST */
+.se{list-style:none;padding:0}
+.se li{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.se li:last-child{border-bottom:none}
+.se-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.se-freq{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-top:2px}
+
+/* KEY FACT BOX */
+.kfact{background:linear-gradient(135deg,rgba(0,200,240,.07),rgba(24,200,150,.04));border:1px solid rgba(0,200,240,.18);border-radius:8px;padding:18px 22px;margin-bottom:14px}
+.kfact-title{font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:2px;color:var(--cyan);margin-bottom:8px;text-transform:uppercase}
+.kfact p{font-size:13px;color:var(--muted);line-height:1.7}
+.kfact strong{color:var(--text)}
+
+/* QR SECTION */
+.qr-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.qr-img{border-radius:8px;border:2px solid rgba(0,200,240,.25)}
+.qr-info h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--text);margin-bottom:8px}
+.qr-info p{font-size:13px;color:var(--muted);line-height:1.7;max-width:380px}
+.url-box{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);margin-top:10px;word-break:break-all}
+
+/* IONA CALLOUT */
+.iona{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.iona-badge{background:rgba(0,200,240,.12);border:1px solid rgba(0,200,240,.25);border-radius:8px;padding:14px 20px;text-align:center;flex-shrink:0;min-width:90px}
+.iona-badge .trial{font-family:'Playfair Display',serif;font-size:26px;color:var(--cyan);font-weight:700}
+.iona-badge .year{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+.iona-text{font-size:13px;color:var(--muted);line-height:1.8}
+.iona-text strong{color:var(--text)}
+
+/* DUAL MECHANISM */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:14px 0}
+.dual-half{padding:16px 18px}
+.dual-half+.dual-half{border-left:1px solid var(--border)}
+.dual-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.dual-body{font-size:12px;color:var(--muted);line-height:1.65}
+@media(max-width:520px){.dual{grid-template-columns:1fr}.dual-half+.dual-half{border-left:none;border-top:1px solid var(--border)}}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* FOOTER */
+.footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="hdr">
+  <div class="wrap">
+    <div class="hdr-chip">Cardiovascular Pharmacology</div>
+    <h1><em>Nicorandil</em> — Mechanisms,<br>Effects & Drug Comparisons</h1>
+    <p>Visual reference comparing nicorandil's dual mechanism against organic nitrates and calcium channel blockers, including haemodynamic profiles, side effects, and clinical evidence.</p>
+    <div class="drug-strip">
+      <div class="chip chip-n"><div class="cdot" style="background:var(--cyan)"></div>Nicorandil</div>
+      <div class="chip chip-ni"><div class="cdot" style="background:var(--amber)"></div>Organic Nitrates (GTN / ISMN)</div>
+      <div class="chip chip-c"><div class="cdot" style="background:var(--purple)"></div>Calcium Channel Blockers</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═══ SECTION 1 — MECHANISM ═══ -->
+<div class="sec">
+  <div class="sec-no">01 — Mechanism of Action</div>
+  <div class="sec-title">How Each Drug Works</div>
+  <div class="sec-sub">All three classes dilate blood vessels, but through completely different molecular targets — which explains their distinct clinical profiles.</div>
+
+  <!-- Nicorandil dual mechanism highlight -->
+  <div class="kfact">
+    <div class="kfact-title">⭐ Nicorandil — Unique Dual Action</div>
+    <p><strong>Unlike any other antianginal drug</strong>, nicorandil simultaneously activates two independent vasodilatory pathways. This gives it a balanced effect on both preload and afterload, and confers cardioprotection not seen with nitrates or CCBs.</p>
+  </div>
+
+  <div class="dual ct-n" style="margin-bottom:14px">
+    <div class="dual-half" style="background:rgba(0,200,240,.03)">
+      <div class="dual-label" style="color:var(--cyan)">⚡ Pathway 1 — K⁺<sub>ATP</sub> Channel Opening</div>
+      <div class="dual-body">
+        Nicorandil opens <strong style="color:var(--text)">ATP-sensitive potassium channels</strong> in vascular smooth muscle cells →  membrane hyperpolarises → voltage-gated Ca²⁺ channels close → intracellular Ca²⁺ falls → smooth muscle relaxes → <strong style="color:var(--cyan)">arteriodilation + venodilation</strong>.<br><br>
+        Also opens <strong style="color:var(--text)">mitochondrial K⁺<sub>ATP</sub> channels</strong> → triggers ischaemic preconditioning → <strong style="color:var(--green)">cardioprotection</strong>.
+      </div>
+    </div>
+    <div class="dual-half" style="background:rgba(24,200,150,.03)">
+      <div class="dual-label" style="color:var(--green)">💨 Pathway 2 — Nitrate Component (NO Donation)</div>
+      <div class="dual-body">
+        Nicorandil donates <strong style="color:var(--text)">nitric oxide (NO)</strong> → activates soluble guanylate cyclase → ↑ cGMP → activates protein kinase G (PKG) → dephosphorylates myosin light chain → smooth muscle relaxation → <strong style="color:var(--green)">predominantly venodilation (↓ preload)</strong>.<br><br>
+        This is the same pathway as organic nitrates — but unlike them, <strong style="color:var(--text)">nicorandil does NOT develop tolerance</strong> because the K⁺<sub>ATP</sub> component remains active.
+      </div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <!-- Nitrates -->
+    <div class="card ct-ni">
+      <div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:2px">Organic Nitrates</div>
+      <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-bottom:14px">GTN · Isosorbide Mononitrate</div>
+      
+      <div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:8px;letter-spacing:1px">PATHWAY</div>
+      <div class="flow">
+        <div class="fbox" style="background:rgba(240,160,32,.1);border-color:rgba(240,160,32,.3);color:var(--amber)">Nitrate drug<br>+ Thiols</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(240,160,32,.07);border-color:rgba(240,160,32,.2);color:var(--text)">NO release</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(240,160,32,.07);border-color:rgba(240,160,32,.2);color:var(--text)">↑ cGMP</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(240,160,32,.12);border-color:rgba(240,160,32,.3);color:var(--amber)">Venodilation<br>&gt;&gt; Arterio</div>
+      </div>
+      <div style="margin-top:12px">
+        <span class="b b-r">⚠ Tolerance develops</span>
+        <span class="b b-m" style="margin-left:4px">No K⁺ channel effect</span>
+      </div>
+    </div>
+
+    <!-- CCBs -->
+    <div class="card ct-c">
+      <div style="font-size:12px;font-weight:600;color:var(--purple);margin-bottom:2px">Calcium Channel Blockers</div>
+      <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-bottom:14px">Amlodipine · Verapamil · Diltiazem</div>
+      
+      <div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:8px;letter-spacing:1px">PATHWAY</div>
+      <div class="flow">
+        <div class="fbox" style="background:rgba(152,112,240,.1);border-color:rgba(152,112,240,.3);color:var(--purple)">CCB binds<br>L-type channel</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(152,112,240,.07);border-color:rgba(152,112,240,.2);color:var(--text)">Ca²⁺ entry<br>blocked</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(152,112,240,.07);border-color:rgba(152,112,240,.2);color:var(--text)">↓ Intracell.<br>Ca²⁺</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(152,112,240,.12);border-color:rgba(152,112,240,.3);color:var(--purple)">Arterio-<br>dilation</div>
+      </div>
+      <div style="margin-top:12px">
+        <span class="b b-g">✓ No tolerance</span>
+        <span class="b b-m" style="margin-left:4px">2 subtypes: DHP / Non-DHP</span>
+      </div>
+    </div>
+
+    <!-- Nicorandil summary -->
+    <div class="card ct-n">
+      <div style="font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:2px">Nicorandil</div>
+      <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-bottom:14px">K⁺ATP opener + Nitrate</div>
+      
+      <div style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:8px;letter-spacing:1px">BOTH PATHWAYS ACTIVE</div>
+      <div class="flow">
+        <div class="fbox" style="background:rgba(0,200,240,.1);border-color:rgba(0,200,240,.3);color:var(--cyan)">K⁺ATP<br>opens</div>
+        <div class="farr">+</div>
+        <div class="fbox" style="background:rgba(24,200,150,.1);border-color:rgba(24,200,150,.3);color:var(--green)">NO<br>release</div>
+        <div class="farr">→</div>
+        <div class="fbox" style="background:rgba(0,200,240,.12);border-color:rgba(0,200,240,.3);color:var(--cyan)">Balanced<br>dilation</div>
+      </div>
+      <div style="margin-top:12px">
+        <span class="b b-n">✓ No tolerance</span>
+        <span class="b b-g" style="margin-left:4px">✓ Cardioprotection</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 2 — HAEMODYNAMICS ═══ -->
+<div class="sec">
+  <div class="sec-no">02 — Haemodynamic Profile</div>
+  <div class="sec-title">Effects on Heart & Blood Vessels</div>
+  <div class="sec-sub">Bar length represents the relative magnitude of effect. (+) = increase, (−) = decrease. HR Neutral means no significant change.</div>
+
+  <div class="g2">
+    <div class="card">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--cyan);margin-bottom:4px">VENODILATION → ↓ PRELOAD</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Reduces venous return → lowers LVEDP → less myocardial stretch → ↓ O₂ demand</div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--cyan)">Nicorandil</div><div class="sbar-track"><div class="sbar-fill" style="width:75%;background:linear-gradient(90deg,rgba(0,200,240,.5),rgba(0,200,240,.85))"><span class="sbar-val">Moderate +++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--amber)">Nitrates</div><div class="sbar-track"><div class="sbar-fill" style="width:95%;background:linear-gradient(90deg,rgba(240,160,32,.5),rgba(240,160,32,.9))"><span class="sbar-val">Major ++++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">DHP-CCB</div><div class="sbar-track"><div class="sbar-fill" style="width:18%;background:linear-gradient(90deg,rgba(152,112,240,.5),rgba(152,112,240,.85))"><span class="sbar-val">+</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">Non-DHP</div><div class="sbar-track"><div class="sbar-fill" style="width:10%;background:rgba(152,112,240,.4)"><span class="sbar-val">~0</span></div></div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--purple);margin-bottom:4px">ARTERIODILATION → ↓ AFTERLOAD</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Reduces systemic vascular resistance → less workload on the left ventricle to eject blood</div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--cyan)">Nicorandil</div><div class="sbar-track"><div class="sbar-fill" style="width:70%;background:linear-gradient(90deg,rgba(0,200,240,.5),rgba(0,200,240,.85))"><span class="sbar-val">Moderate +++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--amber)">Nitrates</div><div class="sbar-track"><div class="sbar-fill" style="width:30%;background:linear-gradient(90deg,rgba(240,160,32,.5),rgba(240,160,32,.85))"><span class="sbar-val">Low-dose ++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">DHP-CCB</div><div class="sbar-track"><div class="sbar-fill" style="width:92%;background:linear-gradient(90deg,rgba(152,112,240,.5),rgba(152,112,240,.9))"><span class="sbar-val">Major ++++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">Non-DHP</div><div class="sbar-track"><div class="sbar-fill" style="width:65%;background:linear-gradient(90deg,rgba(152,112,240,.4),rgba(152,112,240,.75))"><span class="sbar-val">Moderate +++</span></div></div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--rose);margin-bottom:4px">HEART RATE EFFECT</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Red = tachycardia risk (undesirable — increases O₂ demand). Green = bradycardia (slows HR). Grey = no significant change.</div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--cyan)">Nicorandil</div><div class="sbar-track"><div class="sbar-fill" style="width:15%;background:rgba(90,112,144,.5)"><span class="sbar-val">No change ✓</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--amber)">Nitrates</div><div class="sbar-track"><div class="sbar-fill" style="width:60%;background:linear-gradient(90deg,rgba(240,88,120,.4),rgba(240,88,120,.75))"><span class="sbar-val">↑ Reflex tachy</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">DHP-CCB</div><div class="sbar-track"><div class="sbar-fill" style="width:45%;background:linear-gradient(90deg,rgba(240,88,120,.35),rgba(240,88,120,.65))"><span class="sbar-val">↑ Reflex tachy</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">Non-DHP</div><div class="sbar-track"><div class="sbar-fill" style="width:55%;background:linear-gradient(90deg,rgba(24,200,150,.4),rgba(24,200,150,.7))"><span class="sbar-val">↓ Bradycardia</span></div></div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--green);margin-bottom:4px">CORONARY VASODILATION</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Nicorandil is unique: dilates both large epicardial vessels AND small microvessels — crucial in microvascular angina.</div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--cyan)">Nicorandil</div><div class="sbar-track"><div class="sbar-fill" style="width:92%;background:linear-gradient(90deg,rgba(0,200,240,.5),rgba(0,200,240,.9))"><span class="sbar-val">Epi + Micro ++++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--amber)">Nitrates</div><div class="sbar-track"><div class="sbar-fill" style="width:70%;background:linear-gradient(90deg,rgba(240,160,32,.5),rgba(240,160,32,.85))"><span class="sbar-val">Epicardial +++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">DHP-CCB</div><div class="sbar-track"><div class="sbar-fill" style="width:65%;background:linear-gradient(90deg,rgba(152,112,240,.5),rgba(152,112,240,.8))"><span class="sbar-val">Coronary A +++</span></div></div></div>
+      <div class="sbar"><div class="sbar-lbl" style="color:var(--purple)">Non-DHP</div><div class="sbar-track"><div class="sbar-fill" style="width:50%;background:linear-gradient(90deg,rgba(152,112,240,.4),rgba(152,112,240,.7))"><span class="sbar-val">Coronary A ++</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 3 — FULL COMPARISON TABLE ═══ -->
+<div class="sec">
+  <div class="sec-no">03 — Drug Comparison</div>
+  <div class="sec-title">Side-by-Side Properties</div>
+  <div class="sec-sub">Comprehensive comparison across pharmacological, clinical, and safety parameters.</div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th style="color:var(--cyan)">Nicorandil</th>
+          <th style="color:var(--amber)">Nitrates</th>
+          <th style="color:var(--purple)">DHP-CCB</th>
+          <th style="color:var(--purple);opacity:.7">Non-DHP CCB</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mechanism</td>
+          <td style="color:var(--cyan);font-size:12px">K⁺ATP opener + NO donor (DUAL)</td>
+          <td style="font-size:12px">NO donor → ↑ cGMP only</td>
+          <td style="font-size:12px">Block L-type Ca²⁺ channels</td>
+          <td style="font-size:12px">Block Ca²⁺ + slow SA/AV node</td>
+        </tr>
+        <tr>
+          <td>Preload ↓</td>
+          <td><span class="b b-n">Moderate +++</span></td>
+          <td><span class="b b-a">Major ++++</span></td>
+          <td><span class="b b-m">Minimal +</span></td>
+          <td><span class="b b-m">None ~0</span></td>
+        </tr>
+        <tr>
+          <td>Afterload ↓</td>
+          <td><span class="b b-n">Moderate +++</span></td>
+          <td><span class="b b-m">Low-dose ++</span></td>
+          <td><span class="b b-m">Major ++++</span></td>
+          <td><span class="b b-m">Moderate +++</span></td>
+        </tr>
+        <tr>
+          <td>Heart Rate</td>
+          <td><span class="b b-g">✓ No change</span></td>
+          <td><span class="b b-r">↑ Reflex tachycardia</span></td>
+          <td><span class="b b-r">↑ Reflex tachycardia</span></td>
+          <td><span class="b b-g">↓ Bradycardia</span></td>
+        </tr>
+        <tr>
+          <td>AV Conduction</td>
+          <td><span class="b b-m">No effect</span></td>
+          <td><span class="b b-m">No effect</span></td>
+          <td><span class="b b-m">No effect</span></td>
+          <td><span class="b b-r">⚠ Slows — AV block risk</span></td>
+        </tr>
+        <tr>
+          <td>Coronary Dilation</td>
+          <td><span class="b b-n">✓ Epicardial + Micro</span></td>
+          <td><span class="b b-m">Epicardial only</span></td>
+          <td><span class="b b-m">Coronary arteries</span></td>
+          <td><span class="b b-m">Coronary arteries</span></td>
+        </tr>
+        <tr>
+          <td>Cardioprotection</td>
+          <td><span class="b b-g">✓ Ischaemic preconditioning</span></td>
+          <td><span class="b b-r">✗ None proven</span></td>
+          <td><span class="b b-r">✗ None proven</span></td>
+          <td><span class="b b-r">✗ None proven</span></td>
+        </tr>
+        <tr>
+          <td>Tolerance</td>
+          <td><span class="b b-g">✓ No tolerance</span></td>
+          <td><span class="b b-r">⚠ Tachyphylaxis</span></td>
+          <td><span class="b b-g">✓ No tolerance</span></td>
+          <td><span class="b b-g">✓ No tolerance</span></td>
+        </tr>
+        <tr>
+          <td>Key Side Effects</td>
+          <td style="color:var(--cyan);font-size:12px">Headache; <strong>Mucosal ulcers</strong> (oral, GI, anal) — unique</td>
+          <td style="font-size:12px">Headache; postural hypotension; tolerance</td>
+          <td style="font-size:12px">Peripheral oedema; flushing; reflex tachy</td>
+          <td style="font-size:12px">Bradycardia; constipation; AV block</td>
+        </tr>
+        <tr>
+          <td>Contraindications</td>
+          <td style="font-size:12px">PDE5 inhibitors; cardiogenic shock; severe hypotension</td>
+          <td style="font-size:12px">PDE5 inhibitors; HOCM; severe anaemia</td>
+          <td style="font-size:12px">Heart failure (short-acting); severe AS</td>
+          <td style="font-size:12px">HFrEF; 2°/3° AV block; SSS; WPW</td>
+        </tr>
+        <tr>
+          <td>Mortality Evidence</td>
+          <td><span class="b b-g">✓ IONA trial — ↓ events 17%</span></td>
+          <td><span class="b b-m">Symptom relief only</span></td>
+          <td><span class="b b-m">No mortality benefit (stable CAD)</span></td>
+          <td><span class="b b-m">No mortality benefit (stable CAD)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 4 — SIDE EFFECTS ═══ -->
+<div class="sec">
+  <div class="sec-no">04 — Side Effects</div>
+  <div class="sec-title">Adverse Drug Reactions</div>
+  <div class="sec-sub">Colour coding: 🔴 Common/Significant · 🟡 Moderate/Occasional · 🟢 Advantage (absence of side effect)</div>
+
+  <div class="g3">
+    <div class="card ct-n">
+      <div style="font-size:13px;font-weight:600;color:var(--cyan);margin-bottom:14px">Nicorandil</div>
+      <ul class="se">
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Headache</div><div class="se-freq">Common · Nitrate component</div></div></li>
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div><strong>Mucosal ulceration</strong> ⚠</div><div class="se-freq">Oral / GI tract / Perianal — unique ADR, drug must be stopped</div></div></li>
+        <li><div class="se-dot" style="background:var(--amber)"></div><div><div>Flushing, dizziness</div><div class="se-freq">Mild · vasodilation-related</div></div></li>
+        <li><div class="se-dot" style="background:var(--amber)"></div><div><div>Nausea</div><div class="se-freq">Occasional</div></div></li>
+        <li><div class="se-dot" style="background:var(--green)"></div><div><div>No reflex tachycardia ✓</div><div class="se-freq">Advantage over nitrates &amp; DHP-CCBs</div></div></li>
+        <li><div class="se-dot" style="background:var(--green)"></div><div><div>No haemodynamic tolerance ✓</div><div class="se-freq">Advantage over organic nitrates</div></div></li>
+      </ul>
+    </div>
+    <div class="card ct-ni">
+      <div style="font-size:13px;font-weight:600;color:var(--amber);margin-bottom:14px">Organic Nitrates</div>
+      <ul class="se">
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Severe headache</div><div class="se-freq">Very common · dose-dependent</div></div></li>
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Reflex tachycardia ⚠</div><div class="se-freq">Baroreflex from ↓ BP — worsens angina</div></div></li>
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Postural hypotension</div><div class="se-freq">Falls risk in elderly</div></div></li>
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Tolerance (tachyphylaxis) ⚠</div><div class="se-freq">With continuous use — needs nitrate-free interval</div></div></li>
+        <li><div class="se-dot" style="background:var(--amber)"></div><div><div>Methaemoglobinaemia</div><div class="se-freq">Rare · high-dose IV GTN only</div></div></li>
+        <li><div class="se-dot" style="background:var(--amber)"></div><div><div>Flushing</div><div class="se-freq">Vasodilation-related</div></div></li>
+      </ul>
+    </div>
+    <div class="card ct-c">
+      <div style="font-size:13px;font-weight:600;color:var(--purple);margin-bottom:14px">Calcium Channel Blockers</div>
+      <ul class="se">
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Peripheral oedema</div><div class="se-freq">DHP class · ankle swelling</div></div></li>
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Bradycardia / AV block ⚠</div><div class="se-freq">Non-DHP (verapamil, diltiazem)</div></div></li>
+        <li><div class="se-dot" style="background:var(--rose)"></div><div><div>Constipation</div><div class="se-freq">Verapamil · GI smooth muscle effect</div></div></li>
+        <li><div class="se-dot" style="background:var(--amber)"></div><div><div>Flushing, headache</div><div class="se-freq">DHP class</div></div></li>
+        <li><div class="se-dot" style="background:var(--amber)"></div><div><div>Reflex tachycardia</div><div class="se-freq">DHP only, esp. nifedipine</div></div></li>
+        <li><div class="se-dot" style="background:var(--green)"></div><div><div>No haemodynamic tolerance ✓</div><div class="se-freq">Advantage over nitrates</div></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 5 — CLINICAL EVIDENCE ═══ -->
+<div class="sec">
+  <div class="sec-no">05 — Clinical Evidence</div>
+  <div class="sec-title">IONA Trial & Clinical Role</div>
+
+  <div class="card ct-g" style="margin-bottom:14px">
+    <div class="iona">
+      <div class="iona-badge">
+        <div class="trial">IONA</div>
+        <div class="year">RCT · 2002</div>
+        <div class="year">The Lancet</div>
+      </div>
+      <div class="iona-text">
+        <strong>Impact of Nicorandil in Angina</strong> — 5,126 patients with stable angina randomised to nicorandil 20 mg BD vs placebo on top of standard therapy.<br><br>
+        <strong>Result: Primary endpoint reduced by 17%</strong> (composite of coronary heart disease death, non-fatal MI, or unplanned hospitalisation for chest pain, p=0.014).<br><br>
+        This distinguishes nicorandil from pure symptom-relief drugs — it has demonstrated <strong>prognostic benefit</strong> not seen with nitrates or most CCBs in stable angina.
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:12px">When to Choose Nicorandil</div>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)"><span style="color:var(--cyan);margin-right:8px">→</span>Stable angina inadequately controlled by beta-blockers ± CCBs</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)"><span style="color:var(--cyan);margin-right:8px">→</span>When nitrate tolerance has developed</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)"><span style="color:var(--cyan);margin-right:8px">→</span>Microvascular angina (microvascular dilation not achievable with nitrates alone)</li>
+        <li style="padding:8px 0;font-size:12.5px;color:var(--muted)"><span style="color:var(--cyan);margin-right:8px">→</span>When reflex tachycardia from DHP-CCBs or nitrates is problematic</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;color:var(--rose);margin-bottom:12px">Caution / Avoid Nicorandil When</div>
+      <ul style="list-style:none;padding:0">
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)"><span style="color:var(--rose);margin-right:8px">✗</span>Concurrent PDE5 inhibitors (sildenafil, tadalafil) — severe hypotension</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)"><span style="color:var(--rose);margin-right:8px">✗</span>Cardiogenic shock or severe hypotension</li>
+        <li style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)"><span style="color:var(--rose);margin-right:8px">✗</span>Left ventricular failure with low filling pressure</li>
+        <li style="padding:8px 0;font-size:12.5px;color:var(--muted)"><span style="color:var(--rose);margin-right:8px">✗</span>History of GI or mucosal ulceration (monitor closely)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 6 — QR CODE ═══ -->
+<div class="sec">
+  <div class="sec-no">06 — Quick Reference</div>
+  <div class="sec-title">Scan for Full Wikipedia Reference</div>
+  <div class="sec-sub">Scan this QR code for the complete Nicorandil article including pharmacokinetics, clinical trials, and full prescribing information.</div>
+  <div class="card">
+    <div class="qr-wrap">
+      <img class="qr-img" src="data:image/png;base64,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" width="180" height="196" alt="QR code — Nicorandil Wikipedia">
+      <div class="qr-info">
+        <h3>Nicorandil — Full Reference</h3>
+        <p>Scan with your phone camera or QR reader app to access the full pharmacology article on Wikipedia, including mechanism of action, pharmacokinetics, clinical trials (IONA), and global prescribing guidelines.</p>
+        <div class="url-box">https://en.wikipedia.org/wiki/Nicorandil</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer wrap" style="margin-top:44px">
+  <p>⚕ For educational purposes only. Clinical decisions should be guided by current formulary guidelines, product monographs, and individual patient assessment. References: IONA Study Group (Lancet 2002); BNF 2024; Opie's Drugs for the Heart (8th ed.); ESC Guidelines on Chronic Coronary Syndromes 2019.</p>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>
